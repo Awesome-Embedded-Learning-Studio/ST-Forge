@@ -45,7 +45,7 @@ project/0_template/
 
 `.ld` 文件管程序的内存地图。Blue Pill 的 Flash 在 `0x08000000`、64 KB,SRAM 在 `0x20000000`、20 KB——链接脚本最关键的就是把这两块地盘写对。`ENTRY(Reset_Handler)` 指定入口,栈顶 `_estack` 设在 SRAM 末尾。
 
-`.text`、`.data`、`.bss` 怎么摆、`.data` 为什么启动时要从 Flash 搬到 SRAM、栈堆预算怎么算——这些都是 **P2 · 启动、链接、内存与时钟**(规划中)的主场。环境篇里咱们只要知道:有这么个文件,把代码和芯片物理内存对上了号,别手滑改坏它。
+`.text`、`.data`、`.bss` 怎么摆、`.data` 为什么启动时要从 Flash 搬到 SRAM、栈堆预算怎么算——这些都是 **链接与运行时那一章**(规划中)的主场。环境篇里咱们只要知道:有这么个文件,把代码和芯片物理内存对上了号,别手滑改坏它。
 
 ## HAL 库从哪儿来:third_party 子模块
 
@@ -59,7 +59,7 @@ HAL 库和 CMSIS 启动文件是 ST 官方的 STM32CubeF1,以 git 子模块形�
 arm-none-eabi-size --format=berkeley build/STM32F1.elf
 ```
 
-`text` 进 Flash,`data`/`bss` 进 RAM,所以 **Flash ≈ text + data,RAM ≈ data + bss**。Blue Pill 就 64 KB Flash、20 KB SRAM,这数得时不时回头看。段的含义留给 P2。
+`text` 进 Flash,`data`/`bss` 进 RAM,所以 **Flash ≈ text + data,RAM ≈ data + bss**。Blue Pill 就 64 KB Flash、20 KB SRAM,这数得时不时回头看。段的含义留给链接与运行时那一章。
 
 ## 怎么基于模板开新工程
 

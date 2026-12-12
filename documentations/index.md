@@ -4,11 +4,11 @@ layout: home
 hero:
   name: "ST-Forge"
   text: "STM32 裸机开发工坊"
-  tagline: 面向 STM32F103C8T6 (Blue Pill)，从工具链搭建到调试的完整入门路径 · HAL + CMake
+  tagline: 以 Cortex-M3 处理器架构为主轴、Blue Pill 为解剖标本的裸机 C 教程 · 寄存器轨 + HAL 轨双轨读法
   actions:
     - theme: brand
       text: 开始学习
-      link: /tutorial/
+      link: /tutorial/0_foundations/01_course_intro/
     - theme: alt
       text: 环境配置
       link: /tutorial/1_env_setup/win/01_environment_setup
@@ -17,6 +17,10 @@ hero:
       link: https://github.com/Awesome-Embedded-Learning-Studio/ST-Forge
 
 features:
+  - icon: 🗺️
+    title: 课程总览
+    details: 这门课讲什么：以 Cortex-M3 架构为主轴的 P1 到 P9 路线图，以及换一颗芯片也能带走的认识。
+    link: /tutorial/0_foundations/01_course_intro/
   - icon: 🚀
     title: 环境配置
     details: 从零搭建 STM32 开发环境，ARM GCC 工具链安装、VSCode + Cortex-Debug 配置一应俱全。
