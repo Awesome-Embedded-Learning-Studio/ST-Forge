@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import type { DefaultTheme } from 'vitepress'
+import withDrawio from '@dhlx/vitepress-plugin-drawio'
 import { buildSidebar } from './sidebar'
 import { resolvePlugins } from '../plugins'
 import type { ProjectConfig } from './schema'
@@ -64,7 +65,7 @@ function buildLocales(): Record<string, any> {
   return locales
 }
 
-export default defineConfig({
+const baseConfig = defineConfig({
   srcDir: `../${projectConfig.documentsDir}`,
   title: defaultTitle,
   description: defaultDesc,
@@ -105,6 +106,12 @@ export default defineConfig({
     build: {
       chunkSizeWarningLimit: 5000,
     },
+    ssr: {
+      // mermaid / @panzoom/panzoom 都只在客户端 onMounted 后动态 import 求值，
+      // SSR 构建阶段不能也不应打包求值（mermaid 访问 document、panzoom 访问 DOM）。
+      external: ['mermaid', '@panzoom/panzoom'],
+    },
+    assetsInclude: projectConfig.plugins.drawio ? ['**/*.drawio'] : undefined,
   },
 
   themeConfig: {
@@ -130,3 +137,15 @@ export default defineConfig({
     ],
   } satisfies DefaultTheme.Config,
 })
+
+// drawio 支持：把 .drawio 文件当图片嵌进 Markdown（![描述](./xxx.drawio)）。
+// 不传 zoom —— 插件会把它翻译成每张图的 toolbar 配置，GraphViewer 渲染的
+// 悬浮工具条滚动后会飘到图外压正文（ModernCPP 2026-09-05 事故结论）。
+export default projectConfig.plugins.drawio
+  ? withDrawio(baseConfig, {
+      width: '100%',
+      height: '600px',
+      darkMode: 'auto',
+      resize: true,
+    })
+  : baseConfig

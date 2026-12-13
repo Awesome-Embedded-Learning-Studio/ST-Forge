@@ -1,4 +1,5 @@
 import type MarkdownIt from 'markdown-it'
+import { REGISTERED_COMPONENTS } from '../theme/component-names'
 
 /** Set to true to enable debug logging during build */
 const DEBUG = false
@@ -27,13 +28,10 @@ const HTML_TAGS = new Set([
   'title','desc','image','pattern','mask','marker','symbol','foreignobject',
 ])
 
-// Only skip actual registered Vue components, not all PascalCase patterns
-const VUE_COMPONENTS = new Set([
-  'ChapterNav', 'ChapterLink', 'HomeTipBanner', 'Badge', 
-  'PageHeader', 'StatusTag', 'StepFlow', 'StepItem', 'InfoCard',
-  'RoadMap', 'RoadMapPhase',
-  'HomeArchDiagram',
-])
+// Only skip actual registered Vue components, not all PascalCase patterns.
+// Names come from theme/component-names.ts, the single source shared with
+// enhanceApp registration in theme/index.ts.
+const VUE_COMPONENTS = new Set<string>(REGISTERED_COMPONENTS)
 
 function looksLikeCppTemplate(inner: string): boolean {
   const trimmed = inner.trim()

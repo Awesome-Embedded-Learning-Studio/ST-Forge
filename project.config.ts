@@ -47,5 +47,10 @@ export default defineProject({
     cppTemplateEscape: true,
     kbd: true,
     math: false,
+    mermaid: true,
+    codeFold: true,
+    codeLabel: true,
+    tableWrap: true,
+    drawio: true,
   },
 })
