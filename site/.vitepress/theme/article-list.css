@@ -1,13 +1,8 @@
 /* Markdown lists in the article body. Accent markers echo the code-card palette. */
 :root {
-  --article-list-marker: #9183b2;
-  --article-list-marker-nested: #b3aec9;
+  --article-list-marker: var(--vp-c-brand-1);
+  --article-list-marker-nested: var(--vp-c-text-3);
   --article-list-line: 1.85;
-}
-
-.dark {
-  --article-list-marker: #b1a0d0;
-  --article-list-marker-nested: #7d7494;
 }
 
 .vp-doc ul,

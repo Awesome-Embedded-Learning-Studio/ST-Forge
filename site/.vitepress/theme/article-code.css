@@ -1,42 +1,31 @@
 /* Article fences only. Interactive editors and PDF have their own presentation. */
 :root {
-  --article-code-bg: #fffefb;
-  --article-code-border: #e2dfd8;
-  --article-code-header: #f5f4f8;
-  --article-code-accent: #656198;
-  --article-code-badge: #eeedf5;
-  --article-code-shadow: 0 3px 8px rgb(49 39 24 / 3%), 0 14px 36px -18px rgb(49 39 24 / 14%);
-  --article-code-hover-shadow: 0 6px 14px rgb(49 39 24 / 5%), 0 18px 38px -18px rgb(49 39 24 / 18%);
+  --article-code-bg: var(--vp-c-bg-alt);
+  --article-code-border: var(--vp-c-divider);
+  --article-code-header: var(--vp-c-bg-soft);
+  --article-code-accent: var(--vp-c-brand-1);
+  --article-code-badge: var(--vp-c-brand-soft);
   --article-code-number: #93949d;
   --article-output-bg: #f0f5f2;
   --article-output-border: #d7e3dc;
   --article-output-ink: #36534b;
   --article-output-label: #54766a;
-  --article-output-hover-shadow: 0 5px 14px rgb(33 70 53 / 9%);
   --article-code-font: 'Cascadia Code', 'Cascadia Mono', 'SFMono-Regular', Consolas,
     'Liberation Mono', 'Noto Sans Mono CJK SC', 'Noto Sans CJK SC',
     'PingFang SC', 'Microsoft YaHei', monospace;
 }
 
 .dark {
-  --article-code-bg: #20232b;
-  --article-code-border: #363a46;
-  --article-code-header: #282b38;
-  --article-code-accent: #c0b8e6;
-  --article-code-badge: #363345;
-  --article-code-shadow: 0 3px 8px rgb(0 0 0 / 12%), 0 16px 36px -18px rgb(0 0 0 / 40%);
-  --article-code-hover-shadow: 0 6px 14px rgb(0 0 0 / 18%), 0 20px 40px -18px rgb(0 0 0 / 48%);
   --article-code-number: #8e95a5;
   --article-output-bg: #202d29;
   --article-output-border: #344c42;
   --article-output-ink: #c1d8cc;
   --article-output-label: #a1c1b0;
-  --article-output-hover-shadow: 0 5px 14px rgb(0 0 0 / 20%);
 }
 
 .vp-doc div[class*='language-'] {
   --vp-font-family-mono: var(--article-code-font);
-  --vp-code-font-size: 0.91rem;
+  --vp-code-font-size: calc(var(--forge-reading-size, 16px) * .875);
   --vp-code-line-height: 1.75;
   --vp-code-line-number-color: var(--article-code-number);
   --vp-code-block-bg: var(--article-code-bg);
@@ -46,11 +35,9 @@
   --vp-code-copy-code-hover-border-color: var(--article-code-accent);
   margin: 24px 0;
   border: 1px solid var(--article-code-border);
-  border-radius: 14px;
+  border-radius: 6px;
   /* Paint the tint on the card itself so the line-number padding cannot cut it. */
-  background: radial-gradient(ellipse 520px 90px at 0 0, var(--article-code-header), transparent),
-    var(--article-code-bg);
-  box-shadow: var(--article-code-shadow);
+  background: var(--article-code-bg);
   font-size: var(--vp-code-font-size);
 }
 
@@ -136,7 +123,6 @@
 
 /* Output has its own space and a lighter visual weight than source. */
 .vp-doc div.language-output {
-  --article-code-hover-shadow: var(--article-output-hover-shadow);
   --vp-code-block-color: var(--article-output-ink);
   --vp-code-copy-code-bg: var(--article-output-bg);
   --vp-code-copy-code-hover-bg: var(--article-output-border);
@@ -145,9 +131,8 @@
   margin: 22px 0 28px;
   border-color: var(--article-output-border);
   border-left: 3px solid var(--article-output-border);
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--article-output-bg);
-  box-shadow: none;
 }
 
 .vp-doc div.language-output::before {
@@ -197,11 +182,9 @@
 .vp-doc .vp-code-fold {
   margin: 24px 0;
   border: 1px solid var(--article-code-border);
-  border-radius: 14px;
+  border-radius: 6px;
   overflow: hidden;
-  background: radial-gradient(ellipse 520px 90px at 0 0, var(--article-code-header), transparent),
-    var(--article-code-bg);
-  box-shadow: var(--article-code-shadow);
+  background: var(--article-code-bg);
 }
 
 .vp-doc .vp-code-fold > details > summary {
@@ -227,7 +210,7 @@
 .vp-doc .vp-code-fold > details > summary:focus-visible {
   outline: 2px solid var(--article-code-accent);
   outline-offset: -4px;
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .vp-doc .vp-code-fold > details > summary::-webkit-details-marker {
@@ -295,7 +278,6 @@
 
 .vp-doc .vp-code-group div[class*='language-'],
 .vp-doc .vp-code-fold > div[class*='language-'] {
-  box-shadow: none;
 }
 
 .vp-doc .vp-code-group .line-numbers-wrapper,
@@ -329,28 +311,14 @@
 .vp-doc .vp-code-group .tabs {
   margin-right: 0;
   margin-left: 0;
-  border-radius: 14px 14px 0 0;
+  border-radius: 6px 6px 0 0;
   background: var(--article-code-header);
-}
-
-/* Move only the outer panel, so nested examples cannot float twice. */
-@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .vp-doc div[class*='language-']:not(.vp-code-fold *, .vp-code-group *, blockquote *),
-  .vp-doc .vp-code-fold:not(blockquote *) {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .vp-doc div[class*='language-']:not(.vp-code-fold *, .vp-code-group *, blockquote *):hover,
-  .vp-doc .vp-code-fold:not(blockquote *):hover {
-    transform: translateY(-2px);
-    box-shadow: var(--article-code-hover-shadow);
-  }
 }
 
 @media (max-width: 639px) {
   .vp-doc div[class*='language-'],
   .vp-doc .vp-code-fold {
-    border-radius: 10px;
+    border-radius: 6px;
   }
   .vp-doc .vp-code-fold > details > summary {
     gap: 10px;

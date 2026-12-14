@@ -40,6 +40,8 @@ function loadMermaid(): Promise<MermaidApi> {
 
 async function renderMermaidDiagrams() {
   if (typeof window === 'undefined') return
+  await nextTick()
+  if (!document.querySelector('.mermaid-diagram[data-rendered="false"]')) return
 
   let mermaid: MermaidApi
   try {

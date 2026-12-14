@@ -88,7 +88,7 @@ function scanDir(dir: string, urlPrefix: string, depth = 0): SidebarItem[] {
           text: title,
           link: existsSync(indexPath) ? `${urlPrefix}/${name}/` : undefined,
           items: subItems,
-          collapsed: depth > 0,
+          collapsed: true,
         })
       } else if (existsSync(indexPath)) {
         items.push({ text: title, link: `${urlPrefix}/${name}/` })

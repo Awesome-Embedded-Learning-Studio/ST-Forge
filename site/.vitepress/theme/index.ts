@@ -1,5 +1,8 @@
 import DefaultTheme from 'vitepress/theme'
-import { h } from 'vue'
+import { defineAsyncComponent, h } from 'vue'
+import ReaderLayout from './components/ReaderLayout.vue'
+import ReaderTools from './components/ReaderTools.vue'
+import ArticleTopics from './components/ArticleTopics.vue'
 import type { Theme } from 'vitepress'
 import ChapterNav from './components/ChapterNav.vue'
 import ChapterLink from './components/ChapterLink.vue'
@@ -18,14 +21,14 @@ import './article-table.css'
 import './article-list.css'
 import './lightbox.css'
 
-// Lean theme extended: chapter navigation, reference cards, mermaid diagrams
-// and lightboxes on top of the default theme. Usage of the layout slots is
-// limited to the two lightbox modals, which must live at layout level.
 export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      'layout-top': () => [h(MermaidLightbox), h(ImageLightbox)],
+      'layout-top': () => [h(ReaderLayout), h(MermaidLightbox), h(ImageLightbox)],
+      'nav-bar-content-after': () => h(ReaderTools),
+      'nav-screen-content-after': () => h(ReaderTools, { mobile: true }),
+      'doc-footer-before': () => h(ArticleTopics),
     })
   },
   setup() {
@@ -34,6 +37,8 @@ export default {
   },
   enhanceApp({ app }) {
     const componentMap = {
+      ForgeHome: defineAsyncComponent(() => import('./components/ForgeHome.vue')),
+      TopicIndex: defineAsyncComponent(() => import('./components/TopicIndex.vue')),
       ChapterNav,
       ChapterLink,
       RefLink,

@@ -3,37 +3,27 @@
  * a display:block table cannot stretch its inner anonymous table box, so the
  * wrapper carries border/scroll while the table uses normal table layout. */
 :root {
-  --article-table-bg: #fffefb;
-  --article-table-border: #e2dfd8;
-  --article-table-header: #f5f4f8;
-  --article-table-accent: #656198;
-  --article-table-stripe: rgb(101 97 152 / 3%);
-  --article-table-row-hover: rgb(101 97 152 / 6%);
-  --article-table-shadow: 0 3px 8px rgb(49 39 24 / 3%), 0 14px 36px -18px rgb(49 39 24 / 14%);
-  --article-table-hover-shadow: 0 6px 14px rgb(49 39 24 / 5%), 0 18px 38px -18px rgb(49 39 24 / 18%);
+  --article-table-bg: var(--vp-c-bg-alt);
+  --article-table-border: var(--vp-c-divider);
+  --article-table-header: var(--vp-c-bg-soft);
+  --article-table-accent: var(--vp-c-brand-1);
+  --article-table-stripe: rgb(24 93 186 / 3%);
+  --article-table-row-hover: rgb(24 93 186 / 6%);
 }
 
 .dark {
-  --article-table-bg: #20232b;
-  --article-table-border: #363a46;
-  --article-table-header: #282b38;
-  --article-table-accent: #c0b8e6;
-  --article-table-stripe: rgb(192 184 230 / 4%);
-  --article-table-row-hover: rgb(192 184 230 / 8%);
-  --article-table-shadow: 0 3px 8px rgb(0 0 0 / 12%), 0 16px 36px -18px rgb(0 0 0 / 40%);
-  --article-table-hover-shadow: 0 6px 14px rgb(0 0 0 / 18%), 0 20px 40px -18px rgb(0 0 0 / 48%);
+  --article-table-stripe: rgb(134 187 255 / 4%);
+  --article-table-row-hover: rgb(134 187 255 / 8%);
 }
 
 /* Card + horizontal scroll for wide tables; overflow clips cells to corners. */
 .vp-doc .vp-table-wrap {
   margin: 24px 0;
   border: 1px solid var(--article-table-border);
-  border-radius: 12px;
+  border-radius: 6px;
   overflow-x: auto;
   overflow-y: hidden;
-  background: radial-gradient(ellipse 520px 90px at 0 0, var(--article-table-header), transparent),
-    var(--article-table-bg);
-  box-shadow: var(--article-table-shadow);
+  background: var(--article-table-bg);
 }
 
 /* Normal table layout: stretches to the card, so header tint, stripes and
@@ -45,7 +35,7 @@
   border: 0;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.88rem;
+  font-size: .9em;
   line-height: 1.6;
 }
 
@@ -99,21 +89,9 @@
   white-space: nowrap;
 }
 
-/* Move only top-level tables, mirroring the code-card hover rule. */
-@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .vp-doc .vp-table-wrap:not(blockquote *) {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .vp-doc .vp-table-wrap:not(blockquote *):hover {
-    transform: translateY(-2px);
-    box-shadow: var(--article-table-hover-shadow);
-  }
-}
-
 @media (max-width: 639px) {
   .vp-doc .vp-table-wrap {
-    border-radius: 10px;
+    border-radius: 6px;
   }
 
   .vp-doc .vp-table-wrap th,
