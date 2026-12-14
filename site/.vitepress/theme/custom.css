@@ -1,200 +1,68 @@
-/* ================================================================
-   ST-Forge — Layout & typography overrides
-   Modeled on ~/Tutorial_AwesomeModernCPP. The Chinese-tuned
-   typography (generous 1.85 line-height, slightly smaller 0.82rem
-   font) is what makes dense C/embedded content read as airy rather
-   than crowded; content width is kept at a moderate 90rem so line
-   lengths stay readable.
-   ================================================================ */
-
-/* ── Chinese Typography ─────────────────────────────────────── */
-.vp-doc {
-  line-height: 1.85;
-  font-size: 0.82rem;
-}
-
-.vp-doc h1 { line-height: 1.4; }
-.vp-doc h2 { line-height: 1.45; }
-.vp-doc h3 { line-height: 1.5; }
-.vp-doc h4 { line-height: 1.55; }
-
-.vp-doc p {
-  margin-bottom: 1.2em;
-}
-
-/* ── Content Width ────────────────────────────────────────────
-   90rem (≈1440px). Kept moderate so line lengths stay readable;
-   the airier feel comes from the smaller font + 1.85 line-height
-   above. (Matches ~/Tutorial_AwesomeModernCPP.) */
 :root {
-  --vp-layout-max-width: 90rem;
+  --vp-layout-max-width: 1440px;
+  --vp-nav-logo-height: 30px;
+  --vp-c-bg: #fcfdff;
+  --vp-c-bg-soft: #f1f5fa;
+  --vp-c-bg-alt: #f6f8fb;
+  --vp-c-text-1: #17283e;
+  --vp-c-text-2: #4d6076;
+  --vp-c-text-3: #65758a;
+  --vp-c-brand-1: #185dba;
+  --vp-c-brand-2: #154f9b;
+  --vp-c-brand-3: #2065c0;
+  --vp-c-brand-soft: #2065c015;
+  --vp-c-divider: #dce3ec;
+  --vp-c-border: #c6d0dd;
+  --vp-code-color: #105c88;
+  --vp-code-bg: #17689d0e;
+  --vp-code-copy-copied-text-content: '已复制';
+  --vp-font-family-mono: 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 }
 
-/* ── Code Blocks ────────────────────────────────────────────── */
-.vp-doc div[class*='language-'] {
-  border-radius: 8px;
-  font-size: 0.75rem;
-  line-height: 1.6;
+.dark {
+  --vp-c-bg: #151d28;
+  --vp-c-bg-soft: #202c3c;
+  --vp-c-bg-alt: #111924;
+  --vp-c-bg-elv: #1c2736;
+  --vp-c-text-1: #e4ebf5;
+  --vp-c-text-2: #b3c1d4;
+  --vp-c-text-3: #93a5ba;
+  --vp-c-brand-1: #86bbff;
+  --vp-c-brand-2: #1d589f;
+  --vp-c-brand-3: #2867b5;
+  --vp-c-brand-soft: #75a7f21f;
+  --vp-c-divider: #303f52;
+  --vp-c-border: #41526a;
+  --vp-code-color: #96d9f9;
+  --vp-code-bg: #6ab3f316;
 }
 
-.vp-doc div[class*='language-'] code {
-  font-size: 0.75rem;
+.VPNavBar.home .divider-line { background-color: var(--vp-c-divider); }
+.VPNavBar.home .container { max-width: 1152px; }
+.VPNavBarTitle a.title { font-size: 20px; font-weight: 700; letter-spacing: -.035em; }
+.VPNavBarMenu a.VPNavBarMenuLink { font-size: 15px; }
+.VPSidebar .group + .group { padding-top: 8px; }
+.VPSidebar .group { padding-bottom: 8px; }
+.VPSidebarItem.is-active > .item > .link .text { font-weight: 600; }
+.VPDoc .vp-doc {
+  font-size: var(--forge-reading-size, 16px);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  --vp-code-font-size: calc(var(--forge-reading-size, 16px) * .875);
 }
-
-.vp-doc :not(pre) > code {
-  font-size: 0.78em;
-  padding: 0.15em 0.35em;
-  border-radius: 4px;
-}
-
-/* ── Tables ─────────────────────────────────────────────────── */
-.vp-doc table {
-  font-size: 0.78rem;
-  line-height: 1.6;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.vp-doc table th {
-  font-weight: 600;
-  background-color: var(--vp-c-bg-soft);
-}
-
-.vp-doc table tr:nth-child(even) {
-  background-color: rgba(0, 0, 0, 0.02);
-}
-
-/* ── Blockquotes ────────────────────────────────────────────── */
-.vp-doc blockquote {
-  border-left: 4px solid var(--vp-c-brand-1);
-  border-radius: 0 4px 4px 0;
-  background: rgba(81, 107, 232, 0.04);
-}
-
-/* ── Links ──────────────────────────────────────────────────── */
-.vp-doc a {
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 3px;
-  transition: color 0.2s ease;
-}
-
-.vp-doc a:hover {
-  text-decoration-style: solid;
-}
-
-/* ── Images ─────────────────────────────────────────────────── */
-.vp-doc img {
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-/* ── Horizontal Rules ───────────────────────────────────────── */
-.vp-doc hr {
-  border: none;
-  border-top: 1px dashed var(--vp-c-divider);
-  margin: 2.5em 0;
-  opacity: 0.6;
-}
-
-/* ── Custom Containers (::: tip / info / warning …) ─────────── */
-.vp-doc .custom-block {
-  border-radius: 8px;
-  margin: 1.2em 0;
-}
-
-/* ── Content Dark Mode ──────────────────────────────────────── */
-.dark .vp-doc blockquote {
-  background: rgba(81, 107, 232, 0.08);
-}
-
-.dark .vp-doc table tr:nth-child(even) {
-  background-color: rgba(255, 255, 255, 0.03);
-}
-
-.dark .vp-doc img {
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
-}
-
-/* ================================================================
-   Home — Feature Cards
-   Generic visual polish (no per-card tier coloring, no entrance
-   animation) so the homepage reads as refined as the content pages.
-   ================================================================ */
-
-.VPFeatures {
-  padding-top: 16px;
-  padding-bottom: 48px;
-}
-
-.VPFeature {
-  border: 1px solid var(--vp-c-divider) !important;
-  border-radius: 14px !important;
-  background-color: var(--vp-c-bg) !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
-              0 1px 2px rgba(0, 0, 0, 0.06);
-  transition: border-color 0.39s ease,
-              box-shadow 0.39s ease,
-              transform 0.39s ease;
-}
-
-.VPFeature.link:hover {
-  border-color: var(--vp-c-brand-1) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1),
-              0 4px 8px rgba(0, 0, 0, 0.06);
-  transform: translateY(-4px);
-}
-
-.VPFeature .box {
-  padding: 28px 24px !important;
-}
-
-.VPFeature .icon {
-  width: 48px !important;
-  height: 48px !important;
-  border-radius: 12px !important;
-  background: linear-gradient(
-    135deg,
-    var(--vp-c-brand-soft) 0%,
-    var(--vp-c-indigo-soft) 100%
-  ) !important;
-  color: var(--vp-c-brand-1) !important;
-  font-size: 22px !important;
-  transition: background 0.39s ease,
-              transform 0.39s ease;
-}
-
-.VPFeature.link:hover .icon {
-  transform: scale(1.1);
-}
-
-.VPFeature .title {
-  font-size: 15px !important;
-  font-weight: 600 !important;
-  line-height: 1.5 !important;
-  color: var(--vp-c-text-1) !important;
-  transition: color 0.39s ease;
-}
-
-.VPFeature.link:hover .title {
-  color: var(--vp-c-brand-1) !important;
-}
-
-.VPFeature .details {
-  font-size: 13px !important;
-  line-height: 1.7 !important;
-  color: var(--vp-c-text-2) !important;
-  font-weight: 400 !important;
-}
-
-.dark .VPFeature {
-  background-color: var(--vp-c-bg-elv) !important;
-  border-color: var(--vp-c-border) !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2),
-              0 1px 2px rgba(0, 0, 0, 0.15);
-}
-
-.dark .VPFeature.link:hover {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3),
-              0 4px 8px rgba(0, 0, 0, 0.2);
+.vp-doc p { line-height: 1.85; margin: 1.2em 0; }
+.vp-doc h1 { font-size: 2em; line-height: 1.4; }
+.vp-doc h2 { font-size: 1.45em; line-height: 1.5; }
+.vp-doc h3 { font-size: 1.22em; line-height: 1.55; }
+.vp-doc :not(pre) > code { font-size: .875em; padding: .14em .32em; border-radius: 4px; }
+.vp-doc a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 4px; }
+.vp-doc a:hover { text-decoration-color: currentColor; }
+.vp-doc .custom-block { font-size: .95em; border-radius: 6px; }
+.vp-doc .custom-block p { line-height: 1.8; }
+.vp-doc :is(img, svg) { max-width: 100%; }
+.vp-doc pre { overflow-wrap: normal; }
+.vp-doc .reference-card { border-radius: 4px; }
+@media (max-width: 639px) {
+  .vp-doc h1 { font-size: 1.65em; }
+  .vp-doc h2 { font-size: 1.32em; }
 }

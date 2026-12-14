@@ -9,7 +9,11 @@
     "preview": "vitepress preview site"
   },
   "devDependencies": {
+    "@dhlx/vitepress-plugin-drawio": "^0.0.10",
+    "@panzoom/panzoom": "^4.6.2",
     "@types/node": "^22.15.0",
+    "markdown-it": "^15.0.1",
+    "mermaid": "^10.9.6",
     "tsx": "^4.21.0",
     "vitepress": "^1.6.4",
     "vue": "^3.5.34"

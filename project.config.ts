@@ -2,7 +2,7 @@ import { defineProject } from './site/.vitepress/config/schema'
 
 export default defineProject({
   name: 'st-forge',
-  title: { 'zh-CN': 'ST-Forge 教程文档' },
+  title: { 'zh-CN': 'ST-Forge' },
   description: { 'zh-CN': 'ST-Forge，专注于 STM32F103C8T6 (Blue Pill) 裸机 C + CMake 的嵌入式开发教程文档' },
   base: '/ST-Forge/',
   copyright: 'Copyright © 2026 Awesome-Embedded-Learning-Studio - 保留所有权利',
@@ -16,17 +16,16 @@ export default defineProject({
 
   nav: {
     'zh-CN': [
-      { text: '首页', link: '/' },
-      { text: '教程', link: '/tutorial/' },
-      { text: '规划', link: '/planning/' },
-      { text: 'GitHub', link: 'https://github.com/Awesome-Embedded-Learning-Studio/ST-Forge' },
+      { text: '课程目录', link: '/#courses' },
+      { text: '搭建环境', link: '/tutorial/01-toolchain/' },
+      { text: '主题索引', link: '/topics' },
     ],
   },
 
   sidebar: {
     volumes: [
       { name: 'tutorial', srcDir: 'tutorial', urlPrefix: '/tutorial' },
-      { name: 'planning', srcDir: 'planning', urlPrefix: '/planning' },
+      { name: 'todo', srcDir: 'todo', urlPrefix: '/todo' },
     ],
   },
 
@@ -47,5 +46,10 @@ export default defineProject({
     cppTemplateEscape: true,
     kbd: true,
     math: false,
+    mermaid: true,
+    codeFold: true,
+    codeLabel: true,
+    tableWrap: true,
+    drawio: true,
   },
 })

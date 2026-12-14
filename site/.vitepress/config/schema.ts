@@ -52,6 +52,16 @@ export interface ProjectConfig {
     cppTemplateEscape?: boolean
     kbd?: boolean
     math?: boolean
+    /** mermaid 代码围栏渲染成图表（客户端渲染 + 放大查看） */
+    mermaid?: boolean
+    /** 超过 20 行的代码块折叠 */
+    codeFold?: boolean
+    /** `output` 语言标签显示为「运行结果」 */
+    codeLabel?: boolean
+    /** 表格包卡片 wrapper（横向滚动 + 卡片视觉） */
+    tableWrap?: boolean
+    /** drawio 图片嵌入支持（@dhlx/vitepress-plugin-drawio） */
+    drawio?: boolean
   }
 
   homeBanner?: Record<string, string>
